@@ -1,0 +1,57 @@
+% Zielumfang: ca. 4 Seiten ohne Abbildung
+\section{Fallstudie}
+\label{sec:fallstudie}
+
+\subsection{Testlauf 1: Knotensuche}
+\label{sec:lauf1}
+
+\Cref{fig:knotensuche} zeigt, welche Schritte des Prozesses der erste Testlauf abgedeckt hat.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth,alt={Entwicklungsprozess am Beispiel Knotensuche: Anforderung, Umsetzung und lokale Tests sind erprobt, Prüfung und Auslieferung eingerichtet, Wartung nur vorgesehen}]{abbildungen/prozess-knotensuche.pdf}
+  \caption{Abdeckung des Entwicklungsprozesses im ersten Testlauf (eigene Darstellung)}
+  \label{fig:knotensuche}
+\end{figure}
+
+\begin{notiz}[Fakten aus dem Laufprotokoll vom 20.12.2026 \cite{laufprotokoll}]
+  \item Auftrag: Suche per Strg+F nach Stellen und Transitionen im aktiven Netz
+  \item Erster Lauf: 12:46 Minuten, danach 512 statt 501 Tests, Typprüfung und Build bestanden
+  \item Zwei Befunde im Browser: Werkzeugleiste verdeckt das Suchfeld, Escape schließt die Suche statt des Einstellungsdialogs
+  \item Nacharbeit: 7:19 Minuten, Überdeckung behoben, 515 Tests bestanden, Escape-Fehler offen
+  \item Verbrauch laut Nutzerangabe: 208,2 Credits für den gesamten Versuch, größerer Copilot-Tarif
+  \item Noch offen: vollständiger Akzeptanztest und Browsertest mit mindestens 500 Knoten
+\end{notiz}
+
+\subsection{Testlauf 2: Escape-Fehler über Pull Request und CI}
+\label{sec:lauf2}
+
+\begin{notiz}[Geplant, noch nicht durchgeführt. Festhalten]
+  \item Auftrag, Modell, Copilot-Tarif, Credits vorher und nachher
+  \item Laufzeit des Agenten und Eingriffe durch Menschen
+  \item Link zum Pull Request und Ergebnis der CI
+\end{notiz}
+
+\subsection{Übersicht der Testläufe}
+\label{sec:laeufe}
+
+\Cref{tab:laeufe} ordnet beide Testläufe den Prozessschritten zu.
+
+\begin{table}
+  \centering
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Prozessschritt & Lauf 1: Knotensuche & Lauf 2: Escape-Fehler \\
+    \midrule
+    1 Anforderung festlegen & erprobt & geplant \\
+    2 Umsetzen & erprobt, mit Nacharbeit & geplant \\
+    3 Lokal testen & erprobt, 515 Tests bestanden & geplant \\
+    4 Änderung prüfen & nicht durchlaufen & geplant \\
+    5 Ausliefern & nicht durchlaufen & nicht geplant \\
+    6 Warten & nicht eingerichtet & nicht geplant \\
+    Begleitend: Dokumentieren & Laufprotokoll in Markdown & geplant \\
+    \bottomrule
+  \end{tabular}
+  \caption{Abgedeckte Prozessschritte je Testlauf (Stand 29.12.2026)}
+  \label{tab:laeufe}
+\end{table}

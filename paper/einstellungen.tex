@@ -1,0 +1,24 @@
+% Technische Einstellungen. Hier müsst ihr normalerweise nichts ändern.
+
+\usepackage{booktabs} % Linien in Tabellen
+\usepackage{xcolor}   % Farbe der Notizen
+
+% Graue Notizen: \begin{notiz} \item ... \end{notiz}
+% Ein- und ausschalten in paper.tex.
+\ifnotizen
+  \newenvironment{notiz}[1][Noch zu schreiben]%
+    {\par\begingroup\color{black!60}\small\textbf{#1:}%
+     \begin{itemize}[beginpenalty=10000]}%
+    {\end{itemize}\endgroup\par}
+\else
+  \let\notiz\comment
+  \let\endnotiz\endcomment
+\fi
+
+% Die LNI-Klasse lässt ohne E-Mail-Adressen ein Komma am Ende der Fußnote
+% stehen. Dieser Block entfernt es. Mit E-Mail-Adressen ändert er nichts.
+\makeatletter
+\AddToHook{cmd/affil/before}{%
+  \settowidth{\@tempdima}{\csuse{@emailsandorcids1}}%
+  \ifdim\@tempdima=0pt \csgdef{@emailsandorcids1}{}\fi}
+\makeatother

@@ -1,0 +1,43 @@
+% !TeX program = pdflatex
+% !BIB program = biber
+% !TeX encoding = UTF-8
+% !TeX spellcheck = de_DE
+%
+% Hauptdatei. Den Text schreibt ihr in den Dateien im Ordner "kapitel".
+\documentclass{lni}
+
+% Graue Notizen zeigen im PDF, was noch zu schreiben ist.
+% \notizenfalse statt \notizentrue blendet sie aus, z. B. um Seiten zu zählen.
+\newif\ifnotizen
+\notizentrue
+
+\input{einstellungen}
+\addbibresource{literatur.bib}
+
+\begin{document}
+
+% Der Untertitel ist ein Arbeitstitel.
+\title{Autonomous AI Software Engineering}
+\subtitle{Ein Ansatz zur KI-gestützten Weiterentwicklung von WoPeD Next}
+
+% Aufbau: \author[1]{Vorname Nachname}{E-Mail}{ORCID}
+% E-Mail und ORCID dürfen leer bleiben.
+\author[1]{Vorname1 Nachname1}{}{}
+\author[1]{Vorname2 Nachname2}{}{}
+\author[1]{Vorname3 Nachname3}{}{}
+\affil[1]{Duale Hochschule Baden-Württemberg\\Fakultät Wirtschaft\\Studiengang Wirtschaftsinformatik}
+\maketitle
+
+\input{kapitel/00-abstract}
+\input{kapitel/01-einleitung}
+\input{kapitel/02-grundlagen}
+\input{kapitel/03-methodik}
+\input{kapitel/04-anforderungen}
+\input{kapitel/05-entwicklungsprozess}
+\input{kapitel/06-fallstudie}
+\input{kapitel/07-evaluation}
+\input{kapitel/08-fazit}
+
+\printbibliography
+
+\end{document}

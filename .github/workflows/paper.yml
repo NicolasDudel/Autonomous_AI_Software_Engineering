@@ -1,0 +1,32 @@
+# Baut nach jedem Push das PDF des Papers.
+# Download: Actions > Paper als PDF > neuester Lauf > Artifacts > paper
+name: Paper als PDF
+
+on:
+  push:
+    paths:
+      - "paper/**"
+      - ".github/workflows/paper.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v6
+
+      - name: PDF erzeugen
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: paper
+          root_file: paper.tex
+
+      - name: PDF bereitstellen
+        uses: actions/upload-artifact@v7
+        with:
+          name: paper
+          path: paper/paper.pdf

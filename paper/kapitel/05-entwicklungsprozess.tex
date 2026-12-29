@@ -1,0 +1,33 @@
+% Zielumfang: ca. 3 Seiten ohne Abbildung
+\section{Entwicklungsprozess und Toolchain}
+\label{sec:prozess}
+
+\subsection{Prozess im Überblick}
+\label{sec:prozess-ueberblick}
+
+\Cref{fig:prozess} zeigt den Entwicklungsprozess von der Anforderung bis zur Wartung.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth,alt={Ablauf in sechs Schritten: Anforderung festlegen, Umsetzen, Lokal testen, Änderung prüfen, Ausliefern und Warten, mit Werkzeug je Schritt und begleitender Dokumentation}]{abbildungen/prozess-allgemein.pdf}
+  \caption{Entwicklungsprozess mit zugeordneten Werkzeugen (eigene Darstellung)}
+  \label{fig:prozess}
+\end{figure}
+
+\begin{notiz}
+  \item Den Ablauf in wenigen Sätzen erklären, auch die beiden Rückwege \enquote{Nachbessern} und \enquote{Update als PR} (PR = Pull Request)
+  \item Wer handelt wann: Mensch, KI-Agent, CI oder Bot
+\end{notiz}
+
+\subsection{Schritte und Werkzeuge}
+\label{sec:prozess-schritte}
+
+\begin{notiz}[Noch zu schreiben, je Schritt ein kurzer Absatz mit Zweck, Werkzeug und Begründung]
+  \item Anforderung festlegen: OpenSpec \cite{openspec}
+  \item Umsetzen: OpenCode \cite{opencode} mit GitHub Copilot \cite{copilotplans}, Projektregeln in AGENTS.md \cite{agentsmd}
+  \item Lokal testen: Vitest, Typprüfung, Build
+  \item Änderung prüfen: Pull Request, GitHub Actions, Freigabe durch einen Menschen
+  \item Ausliefern: GitHub Actions und GitHub Pages
+  \item Warten: Dependabot \cite{dependabot}
+  \item Dokumentieren: Markdown, optional Obsidian
+\end{notiz}
